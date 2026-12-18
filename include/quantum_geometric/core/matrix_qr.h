@@ -13,8 +13,8 @@ extern "C" {
  * @brief Compute QR decomposition of a matrix
  * 
  * Decomposes matrix A into Q*R where:
- * Q is orthogonal (m x m)
- * R is upper triangular (m x n)
+ * Q is unitary (m x m)
+ * R is upper trapezoidal (m x n), including rank-deficient inputs
  * 
  * @param a Input matrix A (m x n)
  * @param q Output matrix Q (m x m)
@@ -33,7 +33,7 @@ bool compute_qr_decomposition(
 /**
  * @brief Reduce matrix to upper Hessenberg form
  * 
- * Reduces matrix A to upper Hessenberg form H = Q*A*Q'
+ * Reduces matrix A to upper Hessenberg form H = Q'*A*Q
  * where Q is unitary and H is upper Hessenberg
  * 
  * @param a Input/output matrix A/H (n x n)
